@@ -1,0 +1,21 @@
+name: Daily Brief
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 01:30 UTC = 7:00 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python day9/main.py
+        env:
+          CITY: Coimbatore
